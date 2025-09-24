@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="./vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true">
+
+    <!-- Define test groups -->
+    <testsuites>
+        <testsuite name="FeatureTests">
+            <directory suffix="Test.php">./tests/Feature</directory>
+        </testsuite>
+        <testsuite name="UnitTests">
+            <directory suffix="Test.php">./tests/Unit</directory>
+        </testsuite>
+    </testsuites>
+
+    <!-- Define which files should be checked for coverage -->
+    <filter>
+        <whitelist processUncoveredFilesFromWhitelist="true">
+            <directory suffix=".php">./app</directory>
+        </whitelist>
+    </filter>
+
+    <!-- Environment variables for testing -->
+    <php>
+        <server name="APP_ENV" value="testing"/>
+        <server name="HASH_ROUNDS" value="4"/>
+        <server name="CACHE_METHOD" value="array"/>
+        <server name="DATABASE_CONNECTION" value="sqlite"/>
+        <server name="DATABASE_MEMORY" value=":memory:"/>
+        <server name="MAIL_DRIVER" value="array"/>
+        <server name="QUEUE_METHOD" value="sync"/>
+        <server name="SESSION_STORE" value="array"/>
+        <server name="TELESCOPE_ACTIVE" value="false"/>
+    </php>
+</phpunit>
