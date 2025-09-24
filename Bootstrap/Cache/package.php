@@ -1,16 +1,24 @@
-<?php return array (
+<?php
+
+return array (
+
+  // DOMPDF: Generate PDF files from HTML
   'barryvdh/laravel-dompdf' => 
   array (
     'aliases' => 
     array (
+      // These are shortcut names (facades) to use in code
       'PDF' => 'Barryvdh\\DomPDF\\Facade\\Pdf',
       'Pdf' => 'Barryvdh\\DomPDF\\Facade\\Pdf',
     ),
     'providers' => 
     array (
+      // Service provider registers the package with Laravel
       0 => 'Barryvdh\\DomPDF\\ServiceProvider',
     ),
   ),
+
+  // Intervention Image: Image manipulation library
   'intervention/image' => 
   array (
     'aliases' => 
@@ -22,6 +30,8 @@
       0 => 'Intervention\\Image\\ImageServiceProvider',
     ),
   ),
+
+  // Laravel Socialite: OAuth login (Google, Facebook, etc.)
   'laravel/socialite' => 
   array (
     'aliases' => 
@@ -33,6 +43,8 @@
       0 => 'Laravel\\Socialite\\SocialiteServiceProvider',
     ),
   ),
+
+  // Laravel Tinker: Command-line REPL tool for Laravel
   'laravel/tinker' => 
   array (
     'providers' => 
@@ -40,6 +52,8 @@
       0 => 'Laravel\\Tinker\\TinkerServiceProvider',
     ),
   ),
+
+  // Laravel UI: Frontend scaffolding (Bootstrap, Vue, React)
   'laravel/ui' => 
   array (
     'providers' => 
@@ -47,6 +61,8 @@
       0 => 'Laravel\\Ui\\UiServiceProvider',
     ),
   ),
+
+  // MongoDB integration for Laravel
   'mongodb/laravel-mongodb' => 
   array (
     'providers' => 
@@ -55,6 +71,8 @@
       1 => 'MongoDB\\Laravel\\MongoDBBusServiceProvider',
     ),
   ),
+
+  // Carbon: Date and time library
   'nesbot/carbon' => 
   array (
     'providers' => 
@@ -62,6 +80,8 @@
       0 => 'Carbon\\Laravel\\ServiceProvider',
     ),
   ),
+
+  // Collision: Error handling for console commands
   'nunomaduro/collision' => 
   array (
     'providers' => 
@@ -69,6 +89,8 @@
       0 => 'NunoMaduro\\Collision\\Adapters\\Laravel\\CollisionServiceProvider',
     ),
   ),
+
+  // Termwind: Beautiful CLI output formatting
   'nunomaduro/termwind' => 
   array (
     'providers' => 
@@ -76,6 +98,8 @@
       0 => 'Termwind\\Laravel\\TermwindServiceProvider',
     ),
   ),
+
+  // Spatie Newsletter: Email newsletter management
   'spatie/laravel-newsletter' => 
   array (
     'aliases' => 
@@ -87,21 +111,15 @@
       0 => 'Spatie\\Newsletter\\NewsletterServiceProvider',
     ),
   ),
-  'srmklive/paypal' => 
-  array (
-    'aliases' => 
-    array (
-      'PayPal' => 'Srmklive\\PayPal\\Facades\\PayPal',
-    ),
-    'providers' => 
-    array (
-      0 => 'Srmklive\\PayPal\\Providers\\PayPalServiceProvider',
-    ),
-  ),
+
+
+
+  // Laravel File Manager: Manage files and images in the app
   'unisharp/laravel-filemanager' => 
   array (
     'aliases' => 
     array (
+      // No facades defined here
     ),
     'providers' => 
     array (

@@ -4,53 +4,49 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+// This migration creates a 'users' table to store user information
 class CreateUsersTable extends Migration
 {
-    
+    /**
+     * Run the migration to create the users table.
+     * This runs when you execute `php artisan migrate`.
+     */
     public function up()
     {
         Schema::create('users', function (Blueprint $table) {
-            // Primary key
-            $table->id();
+            $table->id(); // Primary key (auto-increment)
 
-            // User's full name
-            $table->string('full_name');
+            $table->string('full_name'); // User's full name
+            $table->string('email_address')->unique()->nullable(); 
+            // User's email (must be unique, can be null)
 
-            // User's email (must be unique, can be empty)
-            $table->string('email_address')->unique()->nullable();
+            $table->timestamp('email_verified_at')->nullable(); 
+            // Timestamp when email is verified (can be null)
 
-            // Email verification timestamp
-            $table->timestamp('email_verified_at')->nullable();
+            $table->string('user_password')->nullable(); // User password (can be empty)
+            $table->string('profile_photo')->nullable(); // Path to profile photo (optional)
 
-            // User password (can be empty)
-            $table->string('user_password')->nullable();
+            $table->enum('user_role', ['admin', 'user'])->default('user'); 
+            // User role: admin or user, default is user
 
-            // Profile photo path
-            $table->string('profile_photo')->nullable();
+            $table->string('oauth_provider')->nullable(); // Social login provider (optional)
+            $table->string('oauth_provider_id')->nullable(); // Provider unique ID (optional)
 
-            // User role: either admin or user (default: user)
-            $table->enum('user_role', ['admin', 'user'])->default('user');
+            $table->enum('account_status', ['active', 'inactive'])->default('active'); 
+            // Account status, default is active
 
-            // Social login provider (e.g., Google, Facebook)
-            $table->string('oauth_provider')->nullable();
+            $table->rememberToken()->nullable(); // Token for "remember me" feature
 
-            // Provider unique ID
-            $table->string('oauth_provider_id')->nullable();
-
-            // Account status: active or inactive
-            $table->enum('account_status', ['active', 'inactive'])->default('active');
-
-            // Remember me token
-            $table->rememberToken()->nullable();
-
-            // Created at and updated at timestamps
-            $table->timestamps();
+            $table->timestamps(); // Adds 'created_at' and 'updated_at' columns automatically
         });
     }
 
-   
+    /**
+     * Reverse the migration and drop the users table.
+     * This runs when you execute `php artisan migrate:rollback`.
+     */
     public function down()
     {
-        Schema::dropIfExists('users');
+        Schema::dropIfExists('users'); // Deletes the 'users' table if it exists
     }
 }

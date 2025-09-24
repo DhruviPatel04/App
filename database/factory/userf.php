@@ -18,16 +18,16 @@ use Illuminate\Support\Str;
 
 $factory->define(User::class, function (Faker $faker) {
     return [
-        // Full name of the user
+        // Full name of the user (randomly generated)
         'name' => $faker->name,
 
-        // Unique email address
+        // Unique email address (randomly generated and safe)
         'email' => $faker->unique()->safeEmail,
 
-        // Timestamp when the email is verified
+        // Timestamp when the email is verified (set to current time)
         'email_verified_at' => now(),
 
-        // Default password (hashed)
+        // Default password (hashed version of "password")
         'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 
 
         // Random token for "remember me" functionality

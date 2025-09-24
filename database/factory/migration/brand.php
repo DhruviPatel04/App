@@ -4,40 +4,36 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+// This migration creates a 'brands' table to store information about product brands
 class CreateBrandsTable extends Migration
 {
     /**
      * Create the brands table with necessary columns.
+     * This runs when you execute `php artisan migrate`.
      *
      * @return void
      */
     public function up()
     {
         Schema::create('brands', function (Blueprint $table) {
-            // Primary key
-            $table->id();
+            $table->id(); // Primary key (auto-increment)
 
-            // Brand name
-            $table->string('brand_name');
+            $table->string('brand_name'); // Name of the brand
+            $table->string('brand_slug')->unique(); // URL-friendly version of the brand name, must be unique
+            $table->enum('brand_status', ['active', 'inactive'])->default('active'); // Status of the brand, default is active
 
-            // URL-friendly version of the name
-            $table->string('brand_slug')->unique();
-
-            // Brand status: active or inactive, default is active
-            $table->enum('brand_status', ['active', 'inactive'])->default('active');
-
-            // Timestamps: created_at and updated_at
-            $table->timestamps();
+            $table->timestamps(); // Adds 'created_at' and 'updated_at' columns automatically
         });
     }
 
     /**
      * Drop the brands table if rolling back.
+     * This runs when you execute `php artisan migrate:rollback`.
      *
      * @return void
      */
     public function down()
     {
-        Schema::dropIfExists('brands');
+        Schema::dropIfExists('brands'); // Deletes the 'brands' table if it exists
     }
 }

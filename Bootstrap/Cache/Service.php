@@ -1,4 +1,144 @@
-<?php return array (
+<?php 
+
+return array (
+  // This is the package for generating PDFs in Laravel
+  'barryvdh/laravel-dompdf' => 
+  array (
+    'aliases' => 
+    array (
+      // Aliases let you use shorter names like PDF or Pdf instead of full class names
+      'PDF' => 'Barryvdh\\DomPDF\\Facade\\Pdf',
+      'Pdf' => 'Barryvdh\\DomPDF\\Facade\\Pdf',
+    ),
+    'providers' => 
+    array (
+      // Service provider that boots up the package
+      0 => 'Barryvdh\\DomPDF\\ServiceProvider',
+    ),
+  ),
+
+  // This package is for image handling (resize, crop, etc.)
+  'intervention/image' => 
+  array (
+    'aliases' => 
+    array (
+      'Image' => 'Intervention\\Image\\Facades\\Image',
+    ),
+    'providers' => 
+    array (
+      0 => 'Intervention\\Image\\ImageServiceProvider',
+    ),
+  ),
+
+  // Social login package (Google, Facebook, etc.)
+  'laravel/socialite' => 
+  array (
+    'aliases' => 
+    array (
+      'Socialite' => 'Laravel\\Socialite\\Facades\\Socialite',
+    ),
+    'providers' => 
+    array (
+      0 => 'Laravel\\Socialite\\SocialiteServiceProvider',
+    ),
+  ),
+
+  // Laravel Tinker - allows running code in command line for testing
+  'laravel/tinker' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Laravel\\Tinker\\TinkerServiceProvider',
+    ),
+  ),
+
+  // Laravel UI - provides frontend scaffolding (like login/register views)
+  'laravel/ui' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Laravel\\Ui\\UiServiceProvider',
+    ),
+  ),
+
+  // MongoDB package for using MongoDB database in Laravel
+  'mongodb/laravel-mongodb' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'MongoDB\\Laravel\\MongoDBServiceProvider',
+      1 => 'MongoDB\\Laravel\\MongoDBBusServiceProvider',
+    ),
+  ),
+
+  // Carbon - makes working with dates and times easier
+  'nesbot/carbon' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Carbon\\Laravel\\ServiceProvider',
+    ),
+  ),
+
+  // Collision - shows pretty error messages in console
+  'nunomaduro/collision' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'NunoMaduro\\Collision\\Adapters\\Laravel\\CollisionServiceProvider',
+    ),
+  ),
+
+  // Termwind - helps display nice styled messages in console
+  'nunomaduro/termwind' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Termwind\\Laravel\\TermwindServiceProvider',
+    ),
+  ),
+
+  // Newsletter package - allows sending newsletters
+  'spatie/laravel-newsletter' => 
+  array (
+    'aliases' => 
+    array (
+      'Newsletter' => 'Spatie\\Newsletter\\Facades\\Newsletter',
+    ),
+    'providers' => 
+    array (
+      0 => 'Spatie\\Newsletter\\NewsletterServiceProvider',
+    ),
+  ),
+
+  // PayPal package - allows integrating PayPal payments
+  'srmklive/paypal' => 
+  array (
+    'aliases' => 
+    array (
+      'PayPal' => 'Srmklive\\PayPal\\Facades\\PayPal',
+    ),
+    'providers' => 
+    array (
+      0 => 'Srmklive\\PayPal\\Providers\\PayPalServiceProvider',
+    ),
+  ),
+
+  // File manager package - allows uploading and managing files
+  'unisharp/laravel-filemanager' => 
+  array (
+    'aliases' => 
+    array (
+      // No aliases defined here
+    ),
+    'providers' => 
+    array (
+      0 => 'UniSharp\\LaravelFilemanager\\LaravelFilemanagerServiceProvider',
+    ),
+  ),
+);
+
+return array (
   'providers' => 
   array (
     0 => 'Illuminate\\Auth\\AuthServiceProvider',
